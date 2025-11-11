@@ -1,0 +1,7 @@
+org\isetn\Etudiant.class
+org\isetn\User.class
+org\isetn\UserRepository.class
+org\isetn\EtudiantProjection.class
+org\isetn\Formation.class
+org\isetn\Classe.class
+org\isetn\EtudiantRepository.class
