@@ -28,6 +28,9 @@ public class Classe {
 	@OneToMany(mappedBy = "classe", cascade = CascadeType.ALL)
 	// @JsonBackReference
 	private List<Etudiant> etudiants;
+	@ManyToOne
+	@JoinColumn(name = "departement_id")
+	private Departement departement;
 
     //@JsonIgnore
 	@ManyToMany
@@ -39,6 +42,15 @@ public class Classe {
 	@JsonIgnore
     @OneToMany(mappedBy = "classe", cascade = CascadeType.ALL)
     private List<ClassMat> classMats= new ArrayList<>();;
+    public Classe(String nomClass, int nbreEtud, List<Matiere> matieres, Departement departement) {
+        this.nomClass = nomClass;
+        this.nbreEtud = nbreEtud;
+        this.matieres = matieres;
+        this.departement = departement;
+        this.etudiants = new ArrayList<>();
+        this.classMats = new ArrayList<>();
+    }
+
 	/*
 	 * private Float coefMat; private Float nbrHS;
 	 */
